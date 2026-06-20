@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Father's Day, Dad!</title>
+    <style>
+        /* --- GLOBAL STYLES & BACKGROUND --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #e0f2fe 0%, #fef08a 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* --- MOBILE PHONE CONTAINER --- */
+        .phone-container {
+            width: 100%;
+            max-width: 390px; /* Standard phone width */
+            height: 844px;    /* Standard phone height */
+            background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 100%);
+            border-radius: 40px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            border: 8px solid #111;
+            overflow-y: auto;
+            position: relative;
+            scrollbar-width: none; /* Hide scrollbar for Firefox */
+        }
+
+        .phone-container::-webkit-scrollbar {
+            display: none; /* Hide scrollbar for Chrome/Safari */
+        }
+
+        /* --- SCREEN/PAGE LAYOUTS --- */
+        .screen {
+            min-height: 100%;
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .divider {
+            width: 80%;
+            border-bottom: 1px dashed #cbd5e1;
+            margin: 20px 0;
+        }
+
+        /* --- TYPOGRAPHY & BADGES --- */
+        .badge {
+            background-color: #fce7f3;
+            color: #db2777;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+
+        h1 {
+            color: #1e3a8a;
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #2563eb;
+            font-style: italic;
+            font-size: 1rem;
+            margin-bottom: 25px;
+        }
+
+        p {
+            color: #475569;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        /* --- INTERACTIVE ENVELOPE (SCREEN 1) --- */
+        .envelope-wrapper {
+            margin-top: 40px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .envelope-wrapper:hover {
+            transform: scale(1.05);
+        }
+
+        .envelope-icon {
+            width: 120px;
+            height: 120px;
+            background-color: #bfdbfe;
+            border-radius: 15px;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.05);
+        }
+
+        .envelope-seal {
+            width: 40px;
+            height: 40px;
+            background-color: #f59e0b;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .tap-hint {
+            margin-top: 15px;
+            font-size: 0.8rem;
+            color: #94a3b8;
+            letter-spacing: 1px;
+            animation: bounce 2s infinite;
+        }
+
+        /* --- AUDIO PLAYER --- */
+        .audio-player {
+            width: 100%;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 15px;
+            padding: 15px;
+            margin-top: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .audio-player span {
+            font-size: 0.8rem;
+            color: #64748b;
+            font-weight: 600;
+        }
+
+        audio {
+            width: 100%;
+            height: 32px;
+        }
+
+        /* --- PHOTO ALBUM SLIDER --- */
+        .slider-container {
+            width: 100%;
+            position: relative;
+            margin: 20px 0;
+        }
+
+        .slides {
+            display: none;
+            width: 100%;
+            background: white;
+            padding: 15px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+        }
+
+        .slides img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 12px;
+        }
+
+        .caption {
+            font-size: 0.9rem;
+            color: #334155;
+            font-style: italic;
+        }
+
+        .prev, .next {
+            cursor: pointer;
+            position: absolute;
+            top: 45%;
+            width: 35px;
+            height: 35px;
+            background-color: white;
+            color: #334155;
+            font-weight: bold;
+            font-size: 18px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            user-select: none;
+            transition: 0.2s;
+        }
+
+        .prev { left: -10px; }
+        .next { right: -10px; }
+        .prev:hover, .next:hover { background-color: #f1f5f9; }
+
+        /* --- TAP TO REVEAL CARDS --- */
+        .card-container {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .reveal-card {
+            background-color: #fff;
+            border: 2px dashed #cbd5e1;
+            border-radius: 16px;
+            padding: 20px;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .card-cover {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .card-cover .icon {
+            font-size: 1.8rem;
+        }
+
+        .card-cover .title {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #475569;
+        }
+
+        .card-content {
+            display: none;
+            font-size: 0.95rem;
+            color: #1e293b;
+            line-height: 1.5;
+        }
+
+        /* Active styling for opened card */
+        .reveal-card.open {
+            border-style: solid;
+            border-color: #f59e0b;
+            background-color: #fffdeb;
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-6px); }
+            60% { transform: translateY(-3px); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="phone-container">
+
+        <div class="screen" id="screen1">
+            <div style="margin-top: 60px;"></div>
+            <div class="badge">For My Dad</div>
+            <h1>a little something for you</h1>
+            <div class="subtitle">happy father's day ✨</div>
+            
+            <div class="envelope-wrapper" onclick="scrollToSection('screen2')">
+                <div class="envelope-icon">
+                    <div class="envelope-seal">😉</div>
+                </div>
+                <div class="tap-hint">TAP TO OPEN ✦</div>
+            </div>
+        </div>
+
+        <div class="screen" id="screen2">
+            <div class="badge">For My First Hero</div>
+            <h1>Happy Father's Day</h1>
+            <div class="subtitle">for my dad ✦</div>
+            
+            <div class="divider"></div>
+            
+            <p>
+                Today is yours. A little corner of the internet — built just to say thanks for every lesson you taught me, every early morning you never complained about, and every quiet sacrifice I only understand now. Stay a while, Dad.
+            </p>
+
+            <div class="audio-player">
+                <span>🎵 dedicated song (A TRACK FOR YOU)</span>
+                <audio controls>
+                    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+                    Your browser does not support the audio element.
+                </audio>
+            </div>
+            
+            <div class="tap-hint" onclick="scrollToSection('screen3')">SCROLL TO SEE ALBUM ▼</div>
+        </div>
+
+        <div class="screen" id="screen3">
+            <div class="badge">Our Album • Daddy</div>
+            <h1>our little album</h1>
+            <div class="subtitle">a few moments i never want to forget ♡</div>
+
+            <div class="slider-container">
+                <div class="slides">
+                    <img src="https://images.unsplash.com/photo-1542382156909-9ae37b3f56fd?w=500" alt="Dad and Me">
+                    <div class="caption">The way you make everything feel steady — i hope you always know it.</div>
+                </div>
+
+                <div class="slides">
+                    <img src="https://images.unsplash.com/photo-1516627145497-ae6968895b74?w=500" alt="Fun memory">
+                    <div class="caption">Every lesson and every dad-joke turned out to be the best memory.</div>
+                </div>
+
+                <div class="slides">
+                    <img src="https://images.unsplash.com/photo-1476703993599-0035a21b17a9?w=500" alt="Beautiful Moment">
+                    <div class="caption">Thank you for being my first hero, and my steadiest one.</div>
+                </div>
+
+                <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
+                <a class="next" onclick="plusSlides(1)">&#10095;</a>
+            </div>
+
+            <div class="tap-hint" onclick="scrollToSection('screen4')">SCROLL TO READ NOTES ▼</div>
+        </div>
+
+        <div class="screen" id="screen4" style="padding-bottom: 60px;">
+            <div class="badge">Three Notes For Daddy</div>
+            <h1>three things i never said out loud</h1>
+            <div class="subtitle">tap each card — there's a note inside ✦</div>
+
+            <div class="card-container">
+                <div class="reveal-card" onclick="toggleCard(this)">
+                    <div class="card-cover">
+                        <div class="icon">⭐</div>
+                        <div class="title">✦ YOU HAD MY BACK ✦</div>
+                        <div style="font-size: 0.75rem; color:#94a3b8;">Tap to open</div>
+                    </div>
+                    <div class="card-content">
+                        You've worked for me, worried for me, and showed up for me more times than I can count. I noticed every single one.
+                    </div>
+                </div>
+
+                <div class="reveal-card" onclick="toggleCard(this)">
+                    <div class="card-cover">
+                        <div class="icon">🏅</div>
+                        <div class="title">✦ YOU TAUGHT ME THE IMPORTANT STUFF ✦</div>
+                        <div style="font-size: 0.75rem; color:#94a3b8;">Tap to open</div>
+                    </div>
+                    <div class="card-content">
+                        How to stay calm, keep my word, and fix what I can on my own. Half of who I am is just you, passed down.
+                    </div>
+                </div>
+
+                <div class="reveal-card" onclick="toggleCard(this)">
+                    <div class="card-cover">
+                        <div class="icon">🏆</div>
+                        <div class="title">✦ MY GREATEST BLESSING ✦</div>
+                        <div style="font-size: 0.75rem; color:#94a3b8;">Tap to open</div>
+                    </div>
+                    <div class="card-content">
+                        Of all the things I am proud of in life, being your child is at the absolute top of the list. I love you, Dad!
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Smoothly transitions to different parts of the mobile view
+        function scrollToSection(id) {
+            const element = document.getElementById(id);
+            element.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Image Slider logic
+        let slideIndex = 1;
+        showSlides(slideIndex);
+
+        function plusSlides(n) {
+            showSlides(slideIndex += n);
+        }
+
+        function showSlides(n) {
+            let i;
+            let slides = document.getElementsByClassName("slides");
+            if (n > slides.length) {slideIndex = 1}    
+            if (n < 1) {slideIndex = slides.length}
+            for (i = 0; i < slides.length; i++) {
+                slides[i].style.display = "none";  
+            }
+            slides[slideIndex-1].style.display = "block";  
+        }
+
+        // Tap to open hidden message cards logic
+        function toggleCard(card) {
+            const cover = card.querySelector('.card-cover');
+            const content = card.querySelector('.card-content');
+            
+            if (content.style.display === "block") {
+                content.style.display = "none";
+                cover.style.display = "flex";
+                card.classList.remove('open');
+            } else {
+                content.style.display = "block";
+                cover.style.display = "none";
+                card.classList.add('open');
+            }
+        }
+    </script>
+</body>
+</html>
